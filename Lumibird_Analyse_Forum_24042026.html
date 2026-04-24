@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumibird (LBIRD) — Analyse 24/04/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#04060f;--surface:#080c18;--surface2:#0d1226;--border:#131a30;
+    --heading:#eef0ff;--text:#b8bde0;--sub:#6872a8;
+    --green:#34d399;--red:#f87171;--yellow:#fbbf24;--orange:#fb923c;
+    --blue:#38bdf8;--purple:#c084fc;--indigo:#818cf8;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;font-size:15px;line-height:1.65}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+
+  .hero{position:relative;padding:52px 36px 44px;border-bottom:1px solid var(--border);overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 40%,rgba(251,146,60,0.08) 0%,transparent 70%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(251,146,60,0.10);border:1px solid rgba(251,146,60,0.3);border-radius:20px;padding:4px 16px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--orange);text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:2.8rem;font-weight:700;color:var(--heading);letter-spacing:-.02em;line-height:1.1;margin-bottom:4px}
+  h1 span{color:var(--orange)}
+  .hero-ct{font-size:13px;color:var(--sub);margin-bottom:14px;padding:6px 0;border-bottom:1px solid var(--border)}
+  .hero-ct strong{color:var(--text)}
+  .tagline{font-size:1.05rem;color:var(--sub);font-style:italic;margin-bottom:22px;max-width:700px}
+  .course-line{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--heading);display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .dn-b{font-size:1rem;padding:4px 12px;border-radius:8px;background:rgba(248,113,113,0.12);color:var(--red);border:1px solid rgba(248,113,113,0.22)}
+  .hmeta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--sub)}
+  .hmeta strong{color:var(--text)}
+  .npc{font-size:11px;color:#4a5080;font-style:italic;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+
+  /* CATALYSEURS IMMINENTS */
+  .cal-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .cs{border-radius:10px;padding:14px 16px;border:2px solid;text-align:center}
+  .cs.r{background:rgba(248,113,113,0.08);border-color:rgba(248,113,113,0.4)}
+  .cs.y{background:rgba(251,191,36,0.07);border-color:rgba(251,191,36,0.3)}
+  .cs.o{background:rgba(251,146,60,0.07);border-color:rgba(251,146,60,0.3)}
+  .csl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+  .cs.r .csl{color:var(--red)}.cs.y .csl{color:var(--yellow)}.cs.o .csl{color:var(--orange)}
+  .csv{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700}
+  .cs.r .csv{color:var(--red)}.cs.y .csv{color:var(--yellow)}.cs.o .csv{color:var(--orange)}
+  .css2{font-size:11px;margin-top:4px;color:var(--sub)}
+
+  section{margin-top:42px}
+  .stitle{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .stitle::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  .alert{display:flex;gap:12px;padding:14px 18px;border-radius:10px;margin-bottom:10px;border-left:3px solid;font-size:14px}
+  .alert .ico{font-size:1rem;flex-shrink:0;margin-top:1px}
+  .alert strong{display:block;font-size:12.5px;font-weight:700;margin-bottom:3px}
+  .ag{background:rgba(52,211,153,0.07);border-color:var(--green);color:#a7f3d0}.ag strong{color:var(--green)}
+  .aw{background:rgba(251,191,36,0.07);border-color:var(--yellow);color:#fde68a}.aw strong{color:var(--yellow)}
+  .ar{background:rgba(248,113,113,0.07);border-color:var(--red);color:#fecaca}.ar strong{color:var(--red)}
+  .ab{background:rgba(56,189,248,0.07);border-color:var(--blue);color:#bae6fd}.ab strong{color:var(--blue)}
+  .ao{background:rgba(251,146,60,0.07);border-color:var(--orange);color:#fed7aa}.ao strong{color:var(--orange)}
+
+  .kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 14px 14px}
+  .kl{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .kv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--heading);line-height:1}
+  .kd{font-size:11px;margin-top:5px}
+  .ku{color:var(--green)}.kdn{color:var(--red)}.kn{color:var(--sub)}.kw{color:var(--yellow)}.ki{color:var(--indigo)}.ko{color:var(--orange)}.kb{color:var(--blue)}
+  .ks{font-size:11px;color:var(--sub);margin-top:3px}
+
+  /* RÉSULTATS BOX */
+  .res-box{background:var(--surface);border:2px solid rgba(251,146,60,0.3);border-radius:14px;padding:24px;margin-top:14px;position:relative;overflow:hidden}
+  .res-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--green))}
+  .res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .rk{background:rgba(251,146,60,0.07);border:1px solid rgba(251,146,60,0.2);border-radius:10px;padding:14px;text-align:center}
+  .rkl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .rkv{font-family:'JetBrains Mono',monospace;font-size:1.25rem;font-weight:700;color:var(--orange)}
+  .rkv.g{color:var(--green)}.rkv.y{color:var(--yellow)}
+  .rks{font-size:11.5px;color:#6872a8;margin-top:4px}
+
+  /* DIVISIONS */
+  .div-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .dv{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .dv h3{font-size:.9rem;font-weight:700;margin-bottom:10px}
+  .dv.ph h3{color:var(--blue)}.dv.me h3{color:var(--orange)}
+  .dv ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .dv ul li{font-size:13px;color:#6872a8;padding-left:14px;position:relative}
+  .dv ul li::before{content:'›';position:absolute;left:0;font-weight:700}
+  .dv.ph ul li::before{color:var(--blue)}.dv.me ul li::before{color:var(--orange)}
+
+  /* TECHNIQUE */
+  .fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:12px}
+  .fw h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:6px}
+  .fw p{font-size:13px;color:var(--sub);margin-bottom:16px}
+  .niv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .nb{border-radius:10px;padding:16px}
+  .nb.sup{background:rgba(52,211,153,0.05);border:1px solid rgba(52,211,153,0.2)}
+  .nb.res{background:rgba(56,189,248,0.05);border:1px solid rgba(56,189,248,0.2)}
+  .nb h4{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px}
+  .nb.sup h4{color:var(--green)}.nb.res h4{color:var(--blue)}
+  .nb ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .nb ul li{font-size:13px;color:#6872a8;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .nl{font-size:12px;color:var(--sub)}
+  .nv{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700}
+  .nb.sup .nv{color:var(--green)}.nb.res .nv{color:var(--blue)}
+  .fnote{margin-top:14px;font-size:12.5px;color:var(--sub);padding:11px 14px;background:rgba(251,146,60,0.05);border-radius:8px;border-left:3px solid rgba(251,146,60,0.35);line-height:1.6}
+
+  /* CESSION BOX */
+  .ces-box{background:rgba(251,191,36,0.07);border:2px solid rgba(251,191,36,0.3);border-radius:12px;padding:20px;margin-top:12px}
+
+  /* PERSPECTIVES */
+  .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .pc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px}
+  .pc h4{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+  .pct{color:var(--yellow)}.pmt{color:var(--orange)}.plt{color:var(--green)}
+  .pc .hor{font-size:10.5px;color:var(--sub);margin-bottom:12px}
+  .pc ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .pc ul li{font-size:13px;color:#6872a8;padding-left:14px;position:relative}
+  .pc ul li::before{content:'›';position:absolute;left:0;font-weight:700;color:var(--orange)}
+
+  /* VERDICT */
+  .verdict{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-top:12px;position:relative;overflow:hidden}
+  .verdict::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--green))}
+  .verdict h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:12px}
+  .verdict p{font-size:14px;color:#6872a8;line-height:1.75;margin-bottom:12px}
+  .conclu{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:16px 20px;margin-top:18px;font-size:13.5px;color:#fde68a;line-height:1.7}
+  .conclu .clabel{color:var(--yellow);display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .conclu .cline{display:block;color:var(--heading);margin-bottom:6px;font-size:14px}
+  .sw{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+  .sb{width:72px;height:72px;border-radius:50%;border:3px solid var(--orange);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(251,146,60,0.08);flex-shrink:0}
+  .sb .sn{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--orange);line-height:1}
+  .sb .sl{font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+  .sd{font-size:13.5px;color:var(--sub)}
+  .sd strong{color:var(--heading);display:block;font-size:1rem;margin-bottom:3px}
+
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .tg{background:rgba(52,211,153,0.12);color:var(--green)}
+  .ty{background:rgba(251,191,36,0.12);color:var(--yellow)}
+  .to{background:rgba(251,146,60,0.12);color:var(--orange)}
+  .tb{background:rgba(56,189,248,0.12);color:var(--blue)}
+  .tr{background:rgba(248,113,113,0.12);color:var(--red)}
+
+  footer{background:var(--surface);border-top:1px solid var(--border);margin-top:50px;padding:22px;font-size:11.5px;color:#4a5080;line-height:1.65}
+  @media(max-width:700px){
+    h1{font-size:2rem}
+    .kg,.res-grid,.cal-strip,.div-grid,.niv-grid,.pg{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge">🔦 Industrie/Tech · Laser · Défense + Spatial + Médical · FY2025 +38% EBITDA · CA T1 2026 lundi 27/04 · AG 28/04</div>
+  <h1>Lumi<span>bird</span></h1>
+  <p class="hero-ct">Analyse CT / MT / LT — <strong>24/04/2026 15h14</strong> · PRT Différé 15min</p>
+  <p class="tagline">Leader européen des technologies laser. 2 divisions : Photonique (Défense/Spatial, Medtech, Environnement) + Médical (ophtalmologie). 1 000+ collaborateurs. CA 2025 : 225,6 M€. EBITDA +38% en 2025. 1er dividende (0,37 €). Exploration cession division médicale. CA T1 2026 dans 3 jours.</p>
+
+  <div class="course-line">
+    <span>24,30 €</span>
+    <span class="dn-b">▼ −0,82 %</span>
+    <span style="font-size:.85rem;color:var(--sub);font-family:'Exo 2',sans-serif;font-weight:400">LBIRD · Euronext Paris Compartiment B · Euronext Tech Leaders · Cap ~460 M€</span>
+  </div>
+  <div class="hmeta">
+    <span>📅 <strong>24 avril 2026 — 15h14</strong></span>
+    <span>📊 <strong>RSI(14) : 62,14</strong> neutre-haussier · MACD −0,809</span>
+    <span>📦 Volume : <strong>290 747</strong></span>
+    <span>🔬 <strong>ISIN</strong> FR0000038242 · Lannion, France</span>
+    <span>💹 52S : 13,33 − 26,85 € · Consensus 26,65 € (+10,1%)</span>
+  </div>
+
+  <!-- CATALYSEURS IMMINENTS -->
+  <div class="cal-strip">
+    <div class="cs r">
+      <div class="csl">🔴 CA T1 2026</div>
+      <div class="csv">Lundi 27/04</div>
+      <div class="css2">Après bourse · Dans 3 jours · Catalyseur immédiat</div>
+    </div>
+    <div class="cs y">
+      <div class="csl">⚡ AG Mixte</div>
+      <div class="csv">Mardi 28/04</div>
+      <div class="css2">Vote dividende 0,37 € · Résolutions stratégiques</div>
+    </div>
+    <div class="cs o">
+      <div class="csl">❓ Cession Division Médicale</div>
+      <div class="csv">En cours d'étude</div>
+      <div class="css2">Outcome incertain · Potentiel catalyseur majeur</div>
+    </div>
+  </div>
+
+  <p class="npc" style="margin-top:16px">⚠️ NPC — Analyse personnelle à titre informatif uniquement. Pas un conseil en investissement. DYOR.</p>
+</header>
+
+<!-- ALERTES -->
+<section>
+  <div class="stitle">Alertes</div>
+
+  <div class="alert ag">
+    <span class="ico">📊</span>
+    <div><strong>FY2025 — EBITDA +38% à 45,6 M€ · Marge 20,2% · Résultat net +146% à 14,0 M€ · CA +8,9% à 225,6 M€</strong>
+    Résultats FY2025 publiés le 10/03/2026. Performance remarquable sur toutes les lignes : chiffre d'affaires +8,9% à 225,6 M€ (+10,2% à périmètre et taux de change constants), EBITDA +38,3% à 45,6 M€ (marge 20,2%, +4,3 points), résultat opérationnel courant +71,7% à 25,7 M€, résultat net +146% à 14,0 M€, marge brute +1,8 point à 63,5%. Ces chiffres reflètent une exécution opérationnelle de haute qualité dans les deux divisions.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🛡️</span>
+    <div><strong>Division Photonique — Défense/Spatial +20% · Medtech +31% · CA +14,1% à 113,4 M€ — Moteur de croissance</strong>
+    La division Photonique est le moteur de croissance 2025 avec +14,1%. Deux activités phares : Défense/Spatial (+20%) bénéficiant des budgets de défense européens en forte hausse, et Medtech (+31%, notamment urologie et cardiologie). La branche ETS (Environnement, Topographie, Sécurité) est en phase de relance. Lumibird possède par ailleurs 37% de CILAS (non consolidé), exposant le Groupe à un actif défense additionnel.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">💊</span>
+    <div><strong>Division Médical — CA +4,1% · EBITDA ~21% · Ophtalmologie leader européen · Portefeuille produits innovant</strong>
+    La division Médical (~112 M€ de CA) maintient une rentabilité élevée (marge EBITDA ~21%) grâce à un portefeuille produits innovant (Quantel Medical, Optotek Medical, Ellex) dans l'ophtalmologie. Organisation commerciale renforcée. Cette division est en cours d'exploration pour une cession potentielle (voir alerte dédiée).</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🎁</span>
+    <div><strong>Premier dividende de l'histoire — 0,37 €/titre · Soumis à vote AG 28/04 · Signal de confiance fort</strong>
+    Pour la première fois de son histoire, Lumibird propose le versement d'un dividende de 0,37 € par action, soumis au vote de l'Assemblée Générale du 28 avril 2026. Ce dividende représente ~1,5% de rendement au cours actuel. Son versement symbolise la maturité financière atteinte par le groupe et sa capacité à rémunérer ses actionnaires tout en investissant dans la croissance.</div>
+  </div>
+
+  <div class="alert ao">
+    <span class="ico">❓</span>
+    <div><strong>Exploration de la cession de la division médicale — En cours · Issue incertaine · Catalyseur MAJEUR potentiel</strong>
+    Lumibird précise dans chacun de ses communiqués récents qu'il "continue d'explorer la vente potentielle de sa division médicale, l'issue demeure incertaine". La division Médical (~112 M€ CA, EBITDA ~21%) pourrait valoriser 250-350 M€ (EV/CA 2-3× ou EV/EBITDA 10-12×) soit plus que la capitalisation boursière actuelle du Groupe (~460 M€). Une annonce de cession serait un catalyseur de cours exceptionnel. À l'inverse, l'abandon du processus serait probablement neutre.</div>
+  </div>
+
+  <div class="alert ar">
+    <span class="ico">🔴</span>
+    <div><strong>CA T1 2026 dans 3 jours (lundi 27/04 après bourse) · Catalyseur immédiat · Surveiller Défense/Spatial</strong>
+    Le chiffre d'affaires du T1 2026 sera publié lundi 27 avril après la clôture. Sur la base de la dynamique FY2025 (+8,9% annuel), un T1 en ligne impliquerait ~57-58 M€. Le marché regardera particulièrement la progression de la division Photonique (Défense/Spatial) et la trajectoire de la marge. Tout dépassement des attentes serait un signal haussier fort avant l'AG du 28/04.</div>
+  </div>
+
+  <div class="alert ab">
+    <span class="ico">🌏</span>
+    <div><strong>BIZ MEDIC SDN BHD (Malaisie) — Acquisition annoncée 8/04/2026 · Hub Asie du Sud-Est · Modèle direct</strong>
+    Lumibird Medical annonce l'acquisition de son partenaire historique BIZ MEDIC (Kuala Lumpur, fondé 2004) pour créer Lumibird Medical Southeast Asia, son futur hub Asie-Pacifique. Passage d'un modèle de distribution à une filiale directe. Fermeture simultanée des bureaux en Thaïlande et en Inde. L'Asie du Sud-Est présente les taux de prévalence les plus élevés au monde en myopie, glaucome et maladies rétiniennes — marché à fort potentiel non exploité directement.</div>
+  </div>
+
+  <div class="alert aw">
+    <span class="ico">⚠️</span>
+    <div><strong>BFR +15,6 M€ · FCF 13,1 M€ seulement · Trésorerie brute en baisse (61,6 vs 71,1 M€) · Surveiller 2026</strong>
+    Malgré l'excellente progression de l'EBITDA, le besoin en fonds de roulement a explosé de 15,6 M€ (créances clients +11 M€, stocks +2,9 M€), signe d'une croissance rapide mais générant des tensions de trésorerie temporaires. Le free cash-flow de 13,1 M€ est inférieur à l'EBITDA (45,6 M€) — un phénomène classique des phases d'accélération commerciale, mais à surveiller en 2026 pour s'assurer que la collecte des créances s'améliore.</div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section>
+  <div class="stitle">KPIs Clés — Sources Vérifiées 24/04/2026</div>
+  <div class="kg">
+    <div class="kpi"><div class="kl">Cours (diff. 15min)</div><div class="kv">24,30 €</div><div class="kd kdn">▼ −0,82%</div><div class="ks">PRT 14:55 · Diff. 15min</div></div>
+    <div class="kpi"><div class="kl">RSI(14)</div><div class="kv">62,14</div><div class="kd ku">Neutre haussier</div><div class="ks">Marge disponible</div></div>
+    <div class="kpi"><div class="kl">MACD ZéroLag</div><div class="kv">−0,809</div><div class="kd kdn">Légèrement −</div><div class="ks">À surveiller</div></div>
+    <div class="kpi"><div class="kl">CA FY2025</div><div class="kv">225,6 M€</div><div class="kd ku">▲ +8,9%</div><div class="ks">+10,2% à cc</div></div>
+    <div class="kpi"><div class="kl">EBITDA FY2025</div><div class="kv">45,6 M€</div><div class="kd ku">▲ +38% 🚀</div><div class="ks">Marge 20,2%</div></div>
+    <div class="kpi"><div class="kl">Résultat net 2025</div><div class="kv">14,0 M€</div><div class="kd ku">▲ +146% !</div><div class="ks">vs 5,7 M€ en 2024</div></div>
+    <div class="kpi"><div class="kl">FCF FY2025</div><div class="kv">13,1 M€</div><div class="kd kw">⚠️ BFR +15,6 M€</div><div class="ks">Tension temporaire</div></div>
+    <div class="kpi"><div class="kl">Dividende 2025</div><div class="kv">0,37 €</div><div class="kd ku">1er dividende !</div><div class="ks">Vote AG 28/04</div></div>
+    <div class="kpi"><div class="kl">Dette nette</div><div class="kv">84,6 M€</div><div class="kd ku">▼ −5,3 M€</div><div class="ks">Gearing ~43%</div></div>
+    <div class="kpi"><div class="kl">Consensus</div><div class="kv">26,65 €</div><div class="kd ku">+10,1% upside</div><div class="ks">Boursorama 24/04</div></div>
+    <div class="kpi"><div class="kl">52S ATH</div><div class="kv">26,85 €</div><div class="kd ki">Résistance absolue</div><div class="ks">Franchi = signal fort</div></div>
+    <div class="kpi"><div class="kl">🔴 CA T1 2026</div><div class="kv">Lun. 27/04</div><div class="kd kdn">Dans 3 jours !</div><div class="ks">Après bourse</div></div>
+  </div>
+</section>
+
+<!-- RÉSULTATS DIVISIONS -->
+<section>
+  <div class="stitle">FY2025 — Performance par Division</div>
+  <div class="res-box">
+    <h3 style="color:var(--orange);font-size:1rem;font-weight:700;margin-bottom:6px">⚡ Résultats FY2025 en forte progression — 10/03/2026</h3>
+    <p style="color:#fed7aa;font-size:13px;margin-bottom:4px">CA 225,6 M€ +8,9% · EBITDA 45,6 M€ +38% · RN 14,0 M€ +146% · Marge brute 63,5% (+1,8 pt)</p>
+    <div class="res-grid">
+      <div class="rk">
+        <div class="rkl">CA total</div>
+        <div class="rkv">225,6 M€</div>
+        <div class="rks">+8,9% / +10,2% cc</div>
+      </div>
+      <div class="rk">
+        <div class="rkl">EBITDA</div>
+        <div class="rkv g">45,6 M€</div>
+        <div class="rks">+38,3% · marge 20,2%</div>
+      </div>
+      <div class="rk">
+        <div class="rkl">ROC</div>
+        <div class="rkv g">25,7 M€</div>
+        <div class="rks">+71,7% vs 2024</div>
+      </div>
+      <div class="rk">
+        <div class="rkl">Résultat net</div>
+        <div class="rkv g">14,0 M€</div>
+        <div class="rks">+146% vs 5,7 M€</div>
+      </div>
+    </div>
+    <div class="div-grid">
+      <div class="dv ph">
+        <h3>🔵 Photonique — 113,4 M€ (+14,1%) · Moteur de croissance</h3>
+        <ul>
+          <li>Défense / Spatial : <strong style="color:var(--blue)">+20% en 2025</strong> · moteur principal</li>
+          <li>Medtech (urologie, cardiologie) : <strong style="color:var(--blue)">+31%</strong></li>
+          <li>ETS (Environnement, Topographie, Sécurité) : en relance</li>
+          <li>EBITDA Photonique : fort rebond de marge 2025</li>
+          <li>CILAS 37% (non consolidé) : optionalité défense</li>
+          <li>Carnet de commandes plein, notamment Défense/Spatial</li>
+        </ul>
+      </div>
+      <div class="dv me">
+        <h3>🟠 Médical — ~112,2 M€ (+4,1%) · Leader ophtalmologie</h3>
+        <ul>
+          <li>Ophtalmologie : Quantel Medical, Optotek, Ellex</li>
+          <li>EBITDA Médical : ~21% de marge · très profitables</li>
+          <li>Organisation commerciale renforcée 2025</li>
+          <li>BIZ MEDIC (Malaisie) : hub SE Asia en cours</li>
+          <li>⚠️ <strong style="color:var(--yellow)">Cession potentielle en réflexion</strong></li>
+          <li>Portefeuille produits innovants 2026</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CESSION MÉDICALE -->
+<section>
+  <div class="stitle">Optionnalité Majeure — Cession Division Médicale</div>
+  <div class="ces-box">
+    <h3 style="color:var(--yellow);font-size:1rem;font-weight:700;margin-bottom:10px">❓ Lumibird explore la vente de sa division médicale — Issue incertaine · Potentiel catalyseur énorme</h3>
+    <p style="font-size:13.5px;color:#fde68a;line-height:1.65;margin-bottom:12px">Chaque communiqué récent précise : "le groupe continue d'explorer la vente potentielle de sa division médicale, l'issue demeure incertaine". Cette mention systématique suggère un processus actif.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.2);border-radius:10px;padding:16px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--green);margin-bottom:8px">🟢 Si cession annoncée</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
+          <li style="font-size:13px;color:#6872a8;padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--green)">›</span>Division Médical ~112 M€ CA · EBITDA ~21%</li>
+          <li style="font-size:13px;color:#6872a8;padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--green)">›</span>Valorisation potentielle : 250-400 M€ estimée</li>
+          <li style="font-size:13px;color:#6872a8;padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--green)">›</span>Cap actuelle LBIRD : ~460 M€ → cession = quasi cap</li>
+          <li style="font-size:13px;color:#6872a8;padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--green)">›</span>Recentrage pur sur Photonique / Défense</li>
+          <li style="font-size:13px;color:#6872a8;padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--green)">›</span>Désendettement massif possible</li>
+          <li style="font-size:13px;color:#a7f3d0;padding-left:12px;position:relative;font-weight:600"><span style="position:absolute;left:0;color:var(--green)">★</span>Impact cours potentiel : +50 à +100%</li>
+        </ul>
+      </div>
+      <div style="background:rgba(129,140,248,0.06);border:1px solid rgba(129,140,248,0.2);border-radius:10px;padding:16px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--indigo);margin-bottom:8px">🟣 Si abandon du processus</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
+          <li style="font-size:13px;color:#6872a8;padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--indigo)">›</span>Probable légère déception mais neutre sur le fond</li>
+          <li style="font-size:13px;color:#6872a8;padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--indigo)">›</span>Lumibird conserve ses deux moteurs de croissance</li>
+          <li style="font-size:13px;color:#6872a8;padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--indigo)">›</span>Expansion médicale (BIZ MEDIC, SE Asia) se poursuit</li>
+          <li style="font-size:13px;color:#6872a8;padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--indigo)">›</span>Fondamentaux restent solides avec les deux divisions</li>
+          <li style="font-size:13px;color:#c7d2fe;padding-left:12px;position:relative;font-weight:600"><span style="position:absolute;left:0;color:var(--indigo)">★</span>Impact cours : −5 à −10% puis retour à la normale</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNIQUE -->
+<section>
+  <div class="stitle">Analyse Technique — PRT 1S · Horizontaux · RSI/MACD</div>
+  <div class="fw">
+    <h3>Pas de Fibonacci tracé · Horizontaux PRT comme référence · RSI 62 · MACD légèrement − · Canal haussier visible</h3>
+    <p>Le graphique 1S montre une structure en V depuis un plancher à ~6-7 € (2024) vers un ATH à 26,85 €. Le cours consolide à 24,30 € — légèrement en retrait depuis l'ATH. Pas de Fibonacci exploitable car le mouvement haussier est récent. Les niveaux clés sont les horizontaux PRT identifiés sur le graphique.</p>
+    <div class="niv-grid">
+      <div class="nb sup">
+        <h4>✅ Supports</h4>
+        <ul>
+          <li><span class="nl">Support immédiat</span><span class="nv">22,61 €</span></li>
+          <li><span class="nl">Horizontal fort PRT</span><span class="nv">19,88 €</span></li>
+          <li><span class="nl">Horizontal LT</span><span class="nv">17,96 €</span></li>
+          <li><span class="nl">Support majeur</span><span class="nv">14,65 €</span></li>
+        </ul>
+      </div>
+      <div class="nb res">
+        <h4>→ Résistances / Cibles</h4>
+        <ul>
+          <li><span class="nl">ATH 52S · Résistance abs.</span><span class="nv">26,85 €</span></li>
+          <li><span class="nl">Consensus analystes</span><span class="nv">26,65 €</span></li>
+          <li><span class="nl">Cours actuel</span><span class="nv">24,30 €</span></li>
+          <li><span class="nl">Horizontal PRT proche</span><span class="nv">24,24 €</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fnote">
+      <strong style="color:var(--orange)">Lecture technique 24/04 :</strong> Cours à 24,30 € dans une zone de consolidation saine juste sous l'ATH 52S (26,85 €). <strong>Le RSI à 62,14 laisse de la marge haussière</strong> sans surachat. MACD légèrement négatif (−0,809) — signal de prudence CT mais pas de signal baissier fort. Volume de 290 747 correct. Canal haussier visible en haut à droite du graphique PRT. <strong>Résistance immédiate : ATH 52S à 26,85 €</strong> — son franchissement en clôture serait un signal de continuation haussière vers 30 € (niveau psychologique). <strong>Support : 22,61 € (horizontal PRT)</strong>. Sentiment général : consolidation saine avant catalyseurs (CA T1 le 27/04 + AG le 28/04).
+    </div>
+  </div>
+</section>
+
+<!-- PERSPECTIVES -->
+<section>
+  <div class="stitle">Perspectives Court / Moyen / Long Terme</div>
+  <div class="pg">
+    <div class="pc">
+      <h4 class="pct">Court Terme</h4>
+      <div class="hor">Horizon 1–2 semaines</div>
+      <ul>
+        <li>🔴 CA T1 2026 : lundi 27/04 après bourse</li>
+        <li>⚡ AG 28/04 : vote dividende 0,37 €</li>
+        <li>Résistance : ATH 52S à 26,85 €</li>
+        <li>Support : 22,61 € (horizontal PRT)</li>
+        <li>RSI 62 : marge haussière disponible</li>
+        <li>Cession médicale : annonce potentielle</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="pmt">Moyen Terme</h4>
+      <div class="hor">Horizon 3–6 mois</div>
+      <ul>
+        <li>Résultats S1 2026 (automne)</li>
+        <li>Finalisation BIZ MEDIC (Malaisie) · réglements</li>
+        <li>Défense/Spatial : momentum budgétaire Europe</li>
+        <li>Potentielle annonce cession médicale</li>
+        <li>Cible MT : franchissement ATH 26,85 €</li>
+        <li>Consensus : 26,65 € (+10,1%)</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="plt">Long Terme</h4>
+      <div class="hor">Horizon 1–3 ans</div>
+      <ul>
+        <li>Si cession médicale : recentrage Photonique pur</li>
+        <li>Défense laser Europe : boom structurel</li>
+        <li>CILAS 37% : optionalité stratégique</li>
+        <li>Medtech (urologie, cardio) : +31% en 2025</li>
+        <li>Dividendes pérennisés après 2025</li>
+        <li>⚠️ Risque géopolitique Moyen-Orient (cité dans CP)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT -->
+<section>
+  <div class="stitle">Mon Avis Personnel</div>
+  <div class="verdict">
+    <div class="sw">
+      <div class="sb">
+        <div class="sn">7</div>
+        <div class="sl">/10</div>
+      </div>
+      <div class="sd">
+        <strong>Entreprise de qualité bien gérée · Résultats FY2025 excellents · Exposition Défense/Spatial structurelle · Optionnalité cession médicale considérable · CA T1 dans 3 jours</strong>
+      </div>
+    </div>
+
+    <h3>La thèse fondamentale est solide :</h3>
+    <p>Lumibird est l'un des rares dossiers industriels français à combiner une croissance organique solide (+8,9% CA), une forte amélioration des marges (EBITDA +38%, marge 20,2%), une rentabilité nette désormais établie (+146% RN à 14 M€) et une exposition structurelle à la défense européenne — un secteur en boom absolu depuis 2022. La division Photonique avec ses activités Défense/Spatial (+20%) et Medtech (+31%) offre une visibilité de croissance rare dans la cote française. Le premier dividende (0,37 €) est un signal de confiance fort de la direction. La valorisation reste raisonnable : EV/EBITDA ~10× pour un groupe qui croît à +10% et améliore ses marges.</p>
+
+    <h3 style="margin-top:14px">L'option cession médicale change la donne :</h3>
+    <p>La mention systématique d'une "exploration de la vente potentielle de la division médicale" dans chaque communiqué depuis plusieurs mois indique un processus actif. La division Médical (~112 M€ CA, EBITDA ~21%) est attractive pour des acquéreurs spécialisés (fonds de PE ou industriels en ophtalmologie). Une valorisation entre 250 et 400 M€ serait plausible — soit plus de la moitié de la capitalisation boursière actuelle. En cas d'annonce, le cours réagirait violemment à la hausse. En cas d'abandon, l'impact serait limité car les fondamentaux restent solides. C'est une option asymétrique très favorable.</p>
+
+    <div class="conclu">
+      <span class="clabel">⚡ Niveaux Techniques & Catalyseurs</span>
+      <span class="cline">COURS : 24,30 € · SUPPORT CT : 22,61 € (horizontal PRT) · ATH 52S : 26,85 € = résistance absolue</span>
+      <span class="cline">CONSENSUS : 26,65 € (+10,1%) · RSI 62 (marge) · MACD −0,809 (prudence CT)</span>
+      <span style="color:#fde68a">
+        🔴 <strong style="color:var(--red)">Catalyseur #1 — Lundi 27/04 après bourse</strong> : CA T1 2026 · Trend Photonique + Médical<br>
+        ⚡ <strong style="color:var(--yellow)">Catalyseur #2 — Mardi 28/04</strong> : AG Mixte · Vote dividende 0,37 € · Résolutions<br>
+        ❓ <strong style="color:var(--orange)">Catalyseur MAJEUR (timing inconnu)</strong> : Annonce cession division médicale → +50-100% potentiel<br>
+        🎯 Signal haussier clé : franchissement de l'ATH 52S à 26,85 € en clôture<br>
+        📊 EV/EBITDA ~10× · P/E ~33× (RN 14 M€) · En amélioration rapide
+      </span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div style="max-width:980px;margin:0 auto;padding:0 20px">
+    <strong style="color:#6872a8;font-size:12px">Sources documentées et vérifiées :</strong><br>
+    Graphique ProRealTime 1S LBIRD (24/04/2026 14:55, Diff. 15min) · RSI 62,14 · MACD Zéro Lag −0,809 · Cours 24,30 € (−0,82%) · Volume 290 747 · 52S 13,33−26,85 € · Pages Boursorama + Actusnews LBIRD ·
+    <strong>FY2025 (10/03/2026) :</strong> CA 225,6 M€ (+8,9%, +10,2% cc) · Division Photonique 113,4 M€ (+14,1%, +15% cc) · Division Médical ~112,2 M€ (+4,1%) · EBITDA 45,6 M€ (+38,3%), marge 20,2% (+4,3 pts) · Résultat opérationnel courant 25,7 M€ (+71,7%) · Résultat net 14,0 M€ (+146%) · FCF 13,1 M€ · BFR +15,6 M€ · Tréso brute 61,6 M€ (vs 71,1 M€) · Dette nette 84,6 M€ (−5,3 M€) · Marge brute 63,5% (+1,8 pt) · Dividende 0,37 €/titre (1er dividende) · 1 000+ collaborateurs · Défense/Spatial +20% · Medtech +31% ·
+    <strong>Actualités avril 2026 :</strong> Acquisition BIZ MEDIC SDN BHD (Malaisie/Kuala Lumpur, 8/04/2026) → Lumibird Medical Southeast Asia · Fermeture Thaïlande + Inde · "Exploration vente potentielle division médicale, outcome incertain" (actusnews.com, 8/04/2026) · AG Mixte : 28 avril 2026 14h00 Villejust (webdisclosure.fr) · CA T1 2026 : 27 avril 2026 après bourse (ibid.) ·
+    CILAS 37% non consolidé · Consensus Boursorama 26,65 € (+10,1%) ·
+    <br><br>
+    <span style="color:#3a4060">Analyse réalisée le <strong style="color:#4a5080">24 avril 2026 à 15h14</strong> · NPC — Pas un conseil en investissement · DYOR · Performances passées ne préjugent pas des performances futures.</span>
+  </div>
+</footer>
+
+</body>
+</html>
